@@ -27,11 +27,11 @@ inoremap [ []<LEFT>
 inoremap ( ()<LEFT>
 inoremap " ""<LEFT>
 inoremap ' ''<LEFT>
-vnoremap { "zdi^V{<C-R>z}<ESC>
-vnoremap [ "zdi^V[<C-R>z]<ESC>
-vnoremap ( "zdi^V(<C-R>z)<ESC>
-vnoremap " "zdi^V"<C-R>z^V"<ESC>
-vnoremap ' "zdi'<C-R>z'<ESC>
+vnoremap { "zc{<C-r>z}<Esc>
+vnoremap [ "zc[<C-r>z]<Esc>
+vnoremap ( "zc(<C-r>z)<Esc>
+vnoremap " "zc"<C-r>z"<Esc>
+vnoremap ' "zc'<C-r>z'<Esc>
 
 " insertモードでのカーソル移動
 inoremap <C-g>; <C-O>$;<CR>

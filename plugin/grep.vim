@@ -7,26 +7,5 @@ nnoremap <expr> <Space>G ':sil grep! -nia ' . @" . " " . @%
 nnoremap <expr> <Space><C-g> ':sil grep! ' . @" . ' * --include=*.c --include=*.h --include=*.cpp -nw'
 "vnoremap <expr> <Space>G ':sil grep! ' . @z . ' *'
 
-vnoremap <expr> <Space>g _()
-
-function! s:get_v(str)
-    let tmp = a:str
-    silent normal gvy
-    let selected = a:str
-    let g:@@ = tmp
-    return ':sil grep! ' . selected . ' * --include=*.c --include=*.h --include=*.cpp -nw'
-endfunction
-
-function! Func() range
-    let tmp = @@
-    silent normal gvy
-    let selected = @@
-    let @@ = tmp
-    echo selected
-endfunction
-
-function! _()
-    command! -range Func :call Func()
-    return s:get_v(Func())
-endfunction
-
+" 選択範囲を検索
+vnoremap <Space>g "zy:<C-u>sil grep! <C-r>=shellescape(@z, 1)<CR> * --include=*.c --include=*.h --include=*.cpp --include=*.hpp -nw
