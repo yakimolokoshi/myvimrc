@@ -22,7 +22,9 @@ done
 if ! command -v ctags >/dev/null; then
   if [ "$with_ctags" = 1 ]; then
     command -v apt-get >/dev/null || { echo "エラー: apt 以外の環境では ctags を手動で入れてください" >&2; exit 1; }
-    sudo apt-get install -y universal-ctags
+    # 再起動の案内画面で止まらないようにする
+    sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 \
+      apt-get install -y universal-ctags
   else
     echo "注意: ctags がないため関数一覧は使えません（導入: $0 --ctags）"
   fi
